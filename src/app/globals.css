@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: adelleSansTha;
+  src: url("/fonts/adelle-sans-thai-light.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: adelleSansTha;
+  src: url("/fonts/adelle-sans-thai-regular.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: adelleSansTha;
+  src: url("/fonts/adelle-sans-thai-semibold.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: adelleSansTha;
+  src: url("/fonts/adelle-sans-thai-bold.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f3f2;
+  --dark-background: #1a1c29;
+  --foreground: #1a1c29;
+  --primary: #4125e1;
+  --secondary: #b6ff00;
+  --tertiary: #fe4eff;
+  --text-grey: #666;
+  --text-light-grey: #c8cbd1;
+  --text-dark-blue: #1a1c29;
+  --soft-grey: #c9c9c9;
+  --list-item: "- ";
+  --light-blue: #bddbe166;
+  --grey-border: #ccc;
+  --text-red: #f31260;
+  --black-overlay: rgba(0, 0, 0, 0.65);
+  --purple-overlay: rgba(65, 37, 225, 0.64);
+  --blur-amount: 12px;
+  --dark-blue: #0d3d66;
 }
 
 @theme inline {
+  --color-primary: var(--primary);
+  --color-tertiary: var(--tertiary);
+  --color-gray: var(--text-grey);
+  --color-light-gray: var(--text-light-grey);
+  --color-dark-blue: var(--text-dark-blue);
   --color-background: var(--background);
+  --color-secondary: var(--secondary);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-soft-grey: var(--soft-grey);
+  --color-grey-border: var(--grey-border);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-adellesansThai: adelleSansTha, sans-serif;
+
+  --shadow-card-purple: "0 24px 34px 0 rgba(65, 37, 225, 0.2), 0 7px 17px 0 rgba(65, 37, 225, 0.5)";
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: 0.3s;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+.default-backdrop {
+  background: linear-gradient(
+      0deg,
+      var(--black-overlay) 0,
+      var(--black-overlay) 100%
+    ),
+    linear-gradient(0deg, var(--purple-overlay) 0, var(--purple-overlay) 100%);
+  backdrop-filter: blur(var(--blur-amount));
+}
+
+.main-app-header {
+  box-shadow: 0 10px 26px rgba(65, 37, 225, 0.15);
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.default-backdrop {
+  background: linear-gradient(
+      0deg,
+      var(--black-overlay) 0,
+      var(--black-overlay) 100%
+    ),
+    linear-gradient(0deg, var(--purple-overlay) 0, var(--purple-overlay) 100%);
+  backdrop-filter: blur(var(--blur-amount));
+}
+
+.main-page-container {
+  margin-bottom: 3.5rem;
+  display: flex;
+  max-width: 72rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .main-page-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.main-event-banner {
+  min-height: 642px;
+  width: 100%;
+  background: url("/bg-highlight-effect.png") no-repeat #4125e1;
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+  padding: 0 16px 30px;
 }
